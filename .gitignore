@@ -1,0 +1,13 @@
+# Build output
+build/
+*.exe
+*.o
+*.obj
+
+# Saved high scores (created when you play)
+scores.txt
+*.tmp
+
+# Editor folders
+.vscode/
+.idea/
