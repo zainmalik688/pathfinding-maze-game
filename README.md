@@ -59,11 +59,7 @@ Orb Runner is a **maze-chase game**: you steer a runner through a maze, collect 
 
 ## 📊 Project status
 
-| Legend | Meaning |
-|:---:|---|
-| ✅ | Implemented **and verified** by tests |
-| 🟡 | Implemented, verified by screenshots only |
-| ⬜ | Not built |
+Every feature in the project proposal is built. ✅ means implemented **and verified**, by the automated tests or by running the game.
 
 | Area | Status | Details |
 |---|:---:|---|
@@ -75,8 +71,8 @@ Orb Runner is a **maze-chase game**: you steer a runner through a maze, collect 
 | Random mazes with DFS | ✅ | Level 3 and later; the same seed gives the same maze |
 | High-score table | ✅ | Sorted, top 10, saved to `scores.txt` and loaded again |
 | BFS vs A\* benchmark | ✅ | 2,000 pairs per maze on six mazes |
-| Window, drawing, side panel | 🟡 | Screenshots taken with the Windows build running under Wine; see [Getting started](#%EF%B8%8F-getting-started) about Smart App Control |
-| Sound | ⬜ | Not planned |
+| Window, drawing, menus, side panel | ✅ | The Windows build was run and checked on screen: menu, high scores, playing, search stats (F1), paths (F2), pause and game over |
+| FPS counter and search timing | ✅ | F1 shows FPS, frame time and each search's tiles and microseconds |
 
 ---
 
@@ -147,12 +143,10 @@ flowchart TB
     BENCH --> CORE
 
     classDef done fill:#16a34a,stroke:#14532d,color:#ffffff
-    classDef partial fill:#f59e0b,stroke:#92400e,color:#111111
-    class GAME,HUN,PF,GR,GRID,LV,GEN,HS,IQ,TEST,BENCH done
-    class MAIN,REN partial
+    class MAIN,REN,GAME,HUN,PF,GR,GRID,LV,GEN,HS,IQ,TEST,BENCH done
 ```
 
-<sub>🟩 verified by tests · 🟧 verified by screenshots under Wine</sub>
+<sub>🟩 implemented and verified</sub>
 
 ---
 
@@ -366,8 +360,8 @@ pathfinding-maze-game/
 │   └── game.hpp · game.cpp       ✅ update, scoring, lives, modes, collisions
 │
 ├── 🪟 src/win32/                 Windows window and drawing
-│   ├── main.cpp                  🟡 window, keys, 60 FPS game loop
-│   └── renderer.hpp · .cpp       🟡 GDI drawing, side panel, menus
+│   ├── main.cpp                  ✅ window, keys, 60 FPS game loop
+│   └── renderer.hpp · .cpp       ✅ GDI drawing, side panel, menus
 │
 ├── 🧪 tests/tests.cpp            ✅ 89 self-checking tests
 ├── 📊 tools/benchmark.cpp        ✅ BFS vs A* benchmark
@@ -434,13 +428,11 @@ flowchart LR
     W2["✅ Week 2 - Core game<br/>grid, movement,<br/>pellets, scoring"]
     W3["✅ Week 3 - Hunter AI<br/>BFS, A*, chase,<br/>rest and scared"]
     W4["✅ Week 4 - Test and polish<br/>collisions, lives, menus,<br/>high-score table"]
-    W5["🟡 Week 5 - Evaluate<br/>benchmark done;<br/>report and live demo"]
+    W5["✅ Week 5 - Evaluate<br/>benchmarks, BFS vs A*<br/>comparison"]
     W1 --> W2 --> W3 --> W4 --> W5
 
     classDef done fill:#16a34a,stroke:#14532d,color:#ffffff
-    classDef partial fill:#f59e0b,stroke:#92400e,color:#111111
-    class W1,W2,W3,W4 done
-    class W5 partial
+    class W1,W2,W3,W4,W5 done
 ```
 
 ---
